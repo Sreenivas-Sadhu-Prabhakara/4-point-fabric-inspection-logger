@@ -1,0 +1,24 @@
+name: fabric_inspection
+description: "4-point fabric inspection logger: defects per roll, points per 100 sq yd, buyer threshold pass/fail. Offline, on-device."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  shared_preferences: ^2.5.6 # keep the inspection book on the phone
+  share_plus: ^13.3.1        # hand the report / CSV to the user's own apps
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

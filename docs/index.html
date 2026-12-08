@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>4-point fabric inspection logger app · points per 100 sq yd · Open MSME</title>
+<meta name="description" content="Free offline Android app for fabric QC: log defects per roll by size and position, score them on the 4-point system, get points per 100 square yards, grade each roll and the lot against the buyer's limit, and share the report. Data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="4-point fabric inspection logger app">
+<meta property="og:description" content="Replaces the paper inspection sheet: defects in, points per 100 sq yd, roll and lot pass/fail, and a report for the buyer. No account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">4-point fabric inspection</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Textiles &amp; apparel · India + Philippines</div>
+      <h1>4-point fabric inspection logger app</h1>
+      <p class="lede">Export buyers want a 4-point inspection for every fabric shipment. Most small units still write defects on a paper sheet, then add up points and work out the score per 100 square yards with a calculator &mdash; and cannot show the buyer how they got to pass or fail. This app logs each defect as the roll goes over the frame and does the rest.</p>
+      <div class="who">
+        <span class="pill">Garment exporters, fabric QC staff, buying-house vendors</span>
+        <span class="pill reg">4-point system (ASTM D5430)</span>
+        <span class="pill reg">Buyer's limit per 100 sq yd</span>
+        <span class="pill reg">Sample + acceptance number</span>
+        <span class="pill reg">OEKO-TEX cert. on report</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p><strong>Opens an inspection per buyer order or delivery</strong>: buyer, PO, supplier, fabric, colour, the OEKO-TEX certificate number if the buyer asks for one, how many rolls the lot holds, and the ordered cuttable width.</p>
+        <p><strong>Adds each roll</strong> with its number, dye lot, ticket length, the length measured on the frame and the cuttable width &mdash; and shows any shortage against the ticket or the order.</p>
+        <p><strong>Logs each defect</strong>: pick the name (slub, float, missing end, hole, stain, shade variation&hellip; or the buyer's own), say whether it is a spot or line, a hole, or a running defect, and type its size and where it is along the roll &mdash; and across the width (left edge, body, right edge). The points show before you save.</p>
+        <p><strong>Scores the roll on the 4-point system</strong>, never counting more than 4 points in one linear yard, and works out points per 100 square yards. All arithmetic is exact: lengths are whole micrometres, so a 7.62&nbsp;cm defect is exactly 3 inches and gets 1 point, and 7.63&nbsp;cm gets 2.</p>
+        <p><strong>Grades each roll and the lot</strong> against the buyer's limit, the sample size you set and the number of failed rolls the buyer allows &mdash; and writes out why.</p>
+        <p><strong>Shares the report</strong> as plain text, plus a CSV of rolls and a CSV of defects, through your phone's own share sheet.</p>
+
+        <h2>The 4-point table</h2>
+        <ul>
+          <li>Defect up to 3&nbsp;in long: <strong>1 point</strong>; over 3 up to 6&nbsp;in: <strong>2</strong>; over 6 up to 9&nbsp;in: <strong>3</strong>; over 9&nbsp;in: <strong>4</strong> (length in any direction).</li>
+          <li>Hole or opening up to 1&nbsp;in across: <strong>2 points</strong>; over 1&nbsp;in: <strong>4</strong>.</li>
+          <li>Running defect: <strong>4 points for every linear yard</strong> it touches.</li>
+          <li>No more than <strong>4 points in any one linear yard</strong>.</li>
+          <li>Score = points &times; 3600 &divide; (yards inspected &times; cuttable width in inches) = points per 100 sq yd.</li>
+        </ul>
+
+        <h2>Worked example</h2>
+        <p>Northwind Apparel's PO-2207: 20 rolls of cotton poplin, ordered at 58&nbsp;in cuttable. Roll limit 40, 10% sample, no failed roll allowed.</p>
+        <ul>
+          <li><strong>Roll R-01</strong>, 100&nbsp;yd &times; 58&nbsp;in: a 2&nbsp;in slub (1), a 5&nbsp;in float (2), a &frac12;&nbsp;in hole at 30&nbsp;yd (2) and an 8&nbsp;in stain at 30.6&nbsp;yd (3) &mdash; the same yard, so 5 points count as 4 &mdash; a shade variation running 60&ndash;62&nbsp;yd (2 yards &times; 4 = 8) and a 12&nbsp;in thick place (4). 20 points logged, <strong>19 counted</strong>: 19 &times; 3600 &divide; (100 &times; 58) = <strong>11.79 &rarr; PASS</strong>.</li>
+          <li><strong>Roll R-02</strong>, 50&nbsp;yd &times; 57&nbsp;in, ticketed 52&nbsp;yd: a crease running 10&ndash;17&nbsp;yd (7 &times; 4 = 28) and a 1.5&nbsp;in hole (4). 32 points: 32 &times; 3600 &divide; (50 &times; 57) = <strong>40.42 &rarr; FAIL</strong>. Also 2&nbsp;yd short and 1&nbsp;in narrow.</li>
+          <li><strong>Lot</strong>: 10% of 20 = 2 rolls sampled, 1 failed, 0 allowed &rarr; <strong>REJECTED</strong>. Lot average 51 &times; 3600 &divide; (5800 + 2850) = 21.23.</li>
+        </ul>
+        <p>Part of the report the app produces for it:</p>
+<pre><code>Roll          Len yd   Wid in  Def  Pts   Score  Result
+R-01             100       58    6   19   11.79  PASS
+R-02              50       57    2   32   40.42  FAIL
+------------------------------------------------------------
+Total: 2 rolls, 150 yd, 51 points
+Lot average: 21.23 per 100 sq yd · rejected rolls: 1
+LOT RESULT: REJECTED
+  - 1 roll over 40 per 100 sq yd; at most 0 allowed
+------------------------------------------------------------
+Roll R-01 · dye lot D7 · 19 pts · 11.79 · PASS
+  Ticket 100 yd, measured 100 yd (+0)
+  yd 30–31: 5 points counted as 4
+  @       5 yd  C  Slub               spot 2 in               1 pt
+  @    12.5 yd  C  Float              spot 5 in               2 pts
+  @      30 yd  C  Hole               hole 0.5 in             2 pts
+  @    30.6 yd  C  Stain / oil spot   spot 8 in               3 pts
+  @      60 yd  C  Shade variation    running 60–62 yd        8 pts
+  @      88 yd  C  Thick place        spot 12 in              4 pts</code></pre>
+        <p>The buyer, supplier and order in this example are made up.</p>
+
+        <h2>The rules it works with</h2>
+        <ul>
+          <li><strong>The 4-point system</strong> for visually inspecting and grading fabrics, as in <strong>ASTM D5430</strong> and most buyers' quality manuals &mdash; the table above. Compare it with your buyer's manual; some buyers add their own exceptions.</li>
+          <li><strong>The buyer's acceptance limit</strong> &mdash; points per 100 sq yd for a roll, and optionally for the lot's average. 40 per roll is only a starting value; enter your buyer's figure (<em>check the buyer's manual</em>). Metric buyers can score per 100&nbsp;m&sup2; and cap per linear metre.</li>
+          <li><strong>Sampling</strong> &mdash; the share of rolls to inspect and how many may fail. Many buyers base these on an <strong>ISO 2859-1</strong> plan; the app does not carry those tables, so enter the sample % and acceptance number your buyer gives you.</li>
+          <li><strong>OEKO-TEX&reg; STANDARD 100</strong>, where the buyer specifies it &mdash; the certificate number is printed on the report as declared. The app does not verify it.</li>
+        </ul>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. Connect an Android phone, or start an emulator:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/4-point-fabric-inspection-logger.git
+cd 4-point-fabric-inspection-logger
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # point table, cap, score, lot verdict, report
+flutter analyze
+
+flutter build apk --release</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone. No account, no server, no sync, no analytics, and no network calls; the released Android app asks for no permissions. Share the report and the CSVs &mdash; that is your record and your backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Points as you log</h3><p>Pick the defect, type size and position, see the points before saving.</p></div>
+        <div class="feat"><h3>Per-yard cap</h3><p>No linear yard carries more than 4 points; the report shows which yards were capped.</p></div>
+        <div class="feat"><h3>Exact score</h3><p>Integer micrometres and exact fractions: a score of 40.004 does not pass a limit of 40.</p></div>
+        <div class="feat"><h3>Roll and lot verdict</h3><p>Sample size, failed rolls against the allowance, optional lot-average limit, with reasons.</p></div>
+        <div class="feat"><h3>Where points come from</h3><p>Points and counts by defect type across the lot, to take back to the mill.</p></div>
+        <div class="feat"><h3>Report and CSVs</h3><p>A plain-text report with signature lines, and roll and defect CSVs, through the share sheet.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> No cloud sync or backup: inspections live on one phone. It carries no buyer's standard and no ISO 2859-1 tables &mdash; limits, sample % and acceptance number are yours to enter. It does not model buyer-specific exceptions (selvedge allowances, per-fabric limits, shade grading, bow and skew, GSM), does not fail a roll for width or length on its own, does not verify OEKO-TEX certificates, and does not print or make PDFs &mdash; share the report to a printer app. English only; Android only.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
